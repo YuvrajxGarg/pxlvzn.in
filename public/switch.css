@@ -1,0 +1,35 @@
+/* The PXL / VZN switch: one floating pill shared by both sites on pxlvzn.in. */
+@view-transition { navigation: auto; }
+.sw {
+  position: fixed; z-index: 100; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%;
+  transform: translateX(-50%); view-transition-name: pxlvzn-switch;
+  display: flex; padding: 4px; gap: 0; border-radius: 999px;
+  background: rgba(18, 18, 21, .72); border: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
+  font: 800 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Inter", system-ui, sans-serif;
+  letter-spacing: .06em;
+}
+.sw a {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 7px;
+  height: 32px; padding: 0 15px; border-radius: 999px; color: rgba(255, 255, 255, .62);
+  text-decoration: none; transition: color .2s;
+}
+.sw a:hover { color: #fff; }
+.sw a::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: var(--sw-c); opacity: .9; }
+.sw a.pxl { --sw-c: #ccff4d; }
+.sw a.vzn { --sw-c: #a78bfa; }
+.sw a[aria-current] { color: #0b0b0c; }
+.sw a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sw i {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: var(--sw-w, 60px); border-radius: 999px;
+  background: #fff; transform: translateX(var(--sw-x, 0)); transition: transform .26s cubic-bezier(.3, 1.2, .5, 1), width .26s;
+}
+.sw.go a[aria-current] { color: rgba(255, 255, 255, .62); }
+.sw.go a.to { color: #0b0b0c; }
+@media (max-width: 720px) {
+  .sw { font-size: 12px; }
+  .sw a { height: 30px; padding: 0 11px; }
+  .sw a::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sw i { transition: none; } @view-transition { navigation: none; } }
