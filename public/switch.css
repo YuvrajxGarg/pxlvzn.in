@@ -27,6 +27,10 @@
 }
 .sw.go a[aria-current] { color: rgba(255, 255, 255, .62); }
 .sw.go a.to { color: #0b0b0c; }
+/* Nav links that would run under the pill step aside (switch.js measures). */
+.sw-tight .sw-avoid { display: none !important; }
+.sw-tight .sw-shove { margin-left: auto !important; }
+
 @media (max-width: 720px) {
   .sw { font-size: 12px; }
   .sw a { height: 30px; padding: 0 11px; }

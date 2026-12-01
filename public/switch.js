@@ -8,6 +8,19 @@
     sw.style.setProperty("--sw-x", a.offsetLeft - 4 + "px");
   };
   const here = sw.querySelector("[aria-current]");
+  const root = document.documentElement;
+  const fit = () => {
+    root.classList.remove("sw-tight");
+    const r = sw.getBoundingClientRect();
+    const hit = [...document.querySelectorAll(".sw-avoid")].some((el) => {
+      const b = el.getBoundingClientRect();
+      return b.width && b.left < r.right + 16 && b.right > r.left - 16;
+    });
+    root.classList.toggle("sw-tight", hit);
+  };
+  fit();
+  addEventListener("resize", fit, { passive: true });
+  document.fonts && document.fonts.ready.then(fit);
   thumb.style.transition = "none";
   place(here);
   requestAnimationFrame(() => (thumb.style.transition = ""));
